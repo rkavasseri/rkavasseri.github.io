@@ -1,48 +1,59 @@
 ---
-title: "tcsar: cross-vendor matrix-core kernels for radar"
-question: "Can the hardest SAR and radar kernels run on matrix units at FP32-equivalent accuracy, fused, and portably across NVIDIA and AMD?"
-summary: "A kernel library built for matrix cores, with a stated accuracy guarantee per precision format. The first fused eigensolver for phase linking is built and measured on NVIDIA."
+title: "tcsar: fused radar and InSAR kernels for AMD GPUs"
+question: "How far can fused matrix-core kernels accelerate radar and InSAR workloads on AMD GPUs while preserving numerical accuracy?"
+summary: "Fused phase linking, range compression, and back-projection measured on AMD MI325X and MI355X GPUs against vendor baselines. The range-Doppler azimuth path is correct but not yet consistently faster."
 status: "Active"
 area: "GPU computing / Radar signal processing"
 started: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-11-30"
 order: 1
 lastGate:
-  date: "2026-11-22"
-  name: "E1 fused covariance and leading eigenpair"
-  result: "Built in FP32. On a T4 against cuBLAS plus cuSOLVER heevjBatched: 2.7–6.5× at N = 32, but only 0.8–1.3× at N = 16."
-notClaimed: "No AMD results yet, and no end-to-end SAR or InSAR gains. Application-level evaluation is deferred to a second paper."
-next: "Fused RDA azimuth path, then measurement against rocFFT, hipFFT, rocSOLVER and MAGMA on MI300X-class hardware."
-tags: ["CUDA", "HIP", "Matrix cores", "SAR", "InSAR"]
+  date: "2026-11-30"
+  name: "AMD kernel benchmarks"
+  result: "Phase linking, range compression, and back-projection have measured gains on MI325X and MI355X GPUs. Range-Doppler azimuth is correct but remains at 0.84–1.11× the vendor baseline."
+notClaimed: "The azimuth path is not consistently faster than vendor code. These kernel benchmarks do not establish full SAR/InSAR pipeline speedups."
+next: "Improve matrix-core back-projection, extend phase linking to larger matrices, and reduce data movement in the range-Doppler azimuth path."
+tags: ["AMD Instinct", "CUDA", "HIP", "Matrix cores", "SAR", "InSAR"]
 related: ["tensar"]
 ---
 
-## Why this exists
+## What it is
 
-GPU vendors now put most of their throughput into low-precision matrix units, while FP64 and FP32 fall behind. Kernels that cannot use matrix units lose ground with every hardware generation.
+tcsar is a library of fused radar and InSAR kernels for AMD Instinct GPUs. It combines operations that would otherwise make separate trips through GPU memory, while checking the numerical accuracy needed for radar processing.
 
-Radar workloads are complex-valued, phase-sensitive, and need wide dynamic range, which is exactly what AI-tuned libraries ignore. AMD in particular has no device-callable FFT that uses its matrix instructions, so radar pipelines make repeated round trips to memory.
+The same header-only source supports HIP, CUDA, and host emulation. Current performance measurements use AMD MI325X and MI355X GPUs; NVIDIA is used for correctness testing.
 
-## The direction
+The [public repository](https://github.com/rkavasseri/tcsar) contains the code, committed benchmark results, design notes, and [software citation](https://doi.org/10.5281/zenodo.24686297).
 
-The target is **fused radar kernels on AMD**, measured against rocFFT, hipFFT, rocSOLVER and MAGMA. NVIDIA GPUs serve as correctness checks. The build order:
+## Current results
 
-1. Fused range compression (built).
-2. Fused RDA azimuth path.
-3. Fused covariance and leading eigenvector for InSAR phase linking (first version built).
-4. Back-projection.
+The [November 30 status report](https://github.com/rkavasseri/tcsar/blob/main/docs/STATUS.md) records:
 
-## What has been learned so far
+| Workload | Current evidence |
+|---|---|
+| Fused phase linking | Measured for N = 16–64 against MAGMA 2.10 batched Jacobi, hipSOLVER, and rocSOLVER partial-spectrum solvers. Larger N = 128 storage remains open. |
+| Fused range compression | 1.53–1.84× the best hipFFT pipeline on the two tested AMD architectures. |
+| Back-projection | The K4 implementation outperformed the internal K8 baseline by 1.45× on MI355X and 1.65× on MI325X at n = 4096. |
+| Range-Doppler azimuth | Correct on both architectures, but 0.84–1.11× the vendor baseline: no consistent speedup yet. |
+| Real Sentinel-1 data | A Long Beach stack is compared against dolphin, with runtime and phase-error measurements reported in the repository. |
 
-Standalone batched FFTs turned out to be memory-bound, so matrix cores only pay off inside fused or compute-bound kernels. The speed criterion now applies to fused use.
+These are workload-specific results with different baselines. They should not be combined into a single speedup or treated as an end-to-end SAR/InSAR performance result.
 
-Split-precision arithmetic has a cost: three BF16 terms carry about 16 bits, so FP32 equivalence on BF16-only hardware needs a six- or nine-way split.
+## Next steps
 
-## Two papers, kept separate
+- Move more of the back-projection calculation onto matrix instructions.
+- Extend phase linking to N = 128 and improve convergence when coherence is low.
+- Reduce the data movement that limits the range-Doppler azimuth path.
 
-| | Paper 1: this library | Paper 2: later |
-|---|---|---|
-| Claim | Hard radar kernels can run on matrix cores at FP32/FP64-equivalent accuracy, portably | End-to-end SAR/InSAR on these kernels keeps image quality and is faster per watt |
-| Metrics | Kernel error against FP64, percent of roofline, bytes moved, energy per operation | PSLR, ISLR, InSAR coherence and displacement bias, images per second |
+## Code and paper materials
 
-This project continues from [tenSAR](/livebench/tensar).
+- [Source code and benchmark results](https://github.com/rkavasseri/tcsar)
+- [AMD benchmark procedure](https://github.com/rkavasseri/tcsar/blob/main/docs/AMD_RUN.md)
+- [Paper draft and table provenance](https://github.com/rkavasseri/tcsar/tree/main/paper/pasc27) — materials prepared for a PASC 2027 submission.
+- [Software DOI](https://doi.org/10.5281/zenodo.24686297)
+
+## Earlier prototype
+
+An earlier FP32 prototype was measured on an NVIDIA T4 against cuBLAS plus cuSOLVER `heevjBatched`: 2.7–6.5× at N = 32, and 0.8–1.3× at N = 16. The current AMD library uses the broader set of baselines summarized above.
+
+This project continues from [tenSAR](/livebench/tensar). See the [radar research overview](/radar) for the connected work on computing, data, and maritime sensing.

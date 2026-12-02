@@ -12,7 +12,7 @@ lastGate:
   name: "Single-acquisition butterfly test"
   result: "Failed on cost. Accuracy passed at adequate rank, but building factors for each new geometry took 14.75–86.94 s against about 0.68–0.90 s for direct CUDA."
 notClaimed: "No tensor-core advantage, no advantage over vendor fusion (cuFFTDx), and no 2× speedup for a cold single acquisition."
-next: "Carried forward into tcsar, which targets fused radar kernels on AMD where no device-callable FFT exists."
+next: "Continued in tcsar, which develops fused radar and InSAR kernels for AMD GPUs."
 tags: ["CUDA", "SAR", "Tensor Cores", "Numerical precision"]
 related: ["tcsar"]
 ---

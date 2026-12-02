@@ -14,6 +14,7 @@ import { Separator } from "@/components/ui/separator";
 import { formatDate } from "@/lib/format";
 import { getBenchProject, getBenchSlugs } from "@/lib/livebench";
 import { rehypeRawCode } from "@/lib/rehype-raw-code";
+import { isRadarStudy } from "@/lib/radar";
 
 const prettyCodeOptions: PrettyCodeOptions = {
   theme: { light: "github-light", dark: "github-dark" },
@@ -45,10 +46,18 @@ export default function BenchProjectPage({ params }: BenchPageProps) {
 
   return (
     <div className="container max-w-6xl py-10 md:py-14">
-      <Link href="/livebench" className="mb-8 inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground">
-        <ChevronLeft className="h-4 w-4" />
-        Back to ongoing research
-      </Link>
+      <nav aria-label="Research navigation" className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Link href="/livebench" className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground">
+          <ChevronLeft className="h-4 w-4" />
+          Back to ongoing research
+        </Link>
+
+        {isRadarStudy(project.slug) ? (
+          <Link href="/radar" className="inline-flex text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
+            Radar research
+          </Link>
+        ) : null}
+      </nav>
 
       <div className="flex flex-col gap-12 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem]">
         <article className="order-2 min-w-0 lg:order-1">

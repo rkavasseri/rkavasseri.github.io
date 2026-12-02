@@ -38,6 +38,7 @@ const timeline = [
 ];
 
 const researchInterests = [
+  "Radar, remote sensing, and GPU signal processing",
   "Foundational models and model architecture",
   "AI for science and physics-informed learning",
   "Retrieval, agents, and research intelligence",
@@ -119,6 +120,7 @@ export default function AboutPage() {
       </section>
 
       <p className="mt-6 flex flex-wrap gap-5">
+        <Link href="/radar" className="text-primary underline underline-offset-4">Radar research</Link>
         <Link href="/publications" className="text-primary underline underline-offset-4">Publications</Link>
         <Link href="/projects" className="text-primary underline underline-offset-4">Research projects</Link>
       </p>

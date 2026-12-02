@@ -26,6 +26,9 @@ export default function LivebenchPage() {
             <p className="mt-9 max-w-3xl text-xl leading-8">
               Projects I’m working on, what I’m testing, and what I’ve learned so far.
             </p>
+            <Link href="/radar" className="mt-6 inline-block text-base font-medium underline underline-offset-4">
+              Explore the radar work
+            </Link>
           </div>
           <aside className="hidden border-r border-neutral-950 bg-neutral-950 p-8 text-white dark:border-neutral-700 lg:col-span-3 lg:flex lg:flex-col lg:justify-between">
             <p className="font-mono text-[9px] uppercase tracking-[.18em] text-neutral-400">{projects.length} research projects</p>

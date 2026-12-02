@@ -30,6 +30,7 @@ export interface NavLink {
 
 export const navLinks: NavLink[] = [
   { title: "Home", href: "/" },
+  { title: "Radar", href: "/radar" },
   {
     title: "Writing",
     href: "/writing",

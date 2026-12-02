@@ -55,7 +55,7 @@ export function SiteHeader() {
           <span className="max-w-[170px] text-[11px] font-semibold uppercase leading-[1.2] tracking-wide">Rajesh Kavasseri<br/><span className="text-muted-foreground">Full-Stack Academic AI</span></span>
         </Link>
 
-        <nav className="hidden items-center gap-4 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-1 lg:flex xl:gap-4" aria-label="Main">
           {navLinks.map((link) => {
             const active = isActive(pathname, link);
 

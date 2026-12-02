@@ -54,6 +54,7 @@ export const projects: Project[] = [
   },
   {
     title: "Seahound",
+    anchor: "seahound",
     category: "Physics-Informed AI / Remote Sensing",
     description:
       "AIS-independent maritime intelligence combining Sentinel-1 SAR, ERA5, CMOD7, and uncertainty-aware residual learning. Evaluated across a 27-scene Strait of Hormuz record and presented at Defense TechConnect 2026.",

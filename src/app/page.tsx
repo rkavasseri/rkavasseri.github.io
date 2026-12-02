@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { GuideCard } from "@/components/guide-card";
 import { TeachingSection } from "@/components/teaching-section";
 import { HeroSection } from "@/components/hero-section";
+import { RadarSection } from "@/components/radar-section";
 import { ProjectCard } from "@/components/project-card";
 import { BenchStatusChip } from "@/components/bench-status";
 import { getAllBenchProjects } from "@/lib/livebench";
@@ -27,6 +28,7 @@ export default function HomePage() {
 
   return <>
     <HeroSection />
+    <RadarSection />
     <TeachingSection />
 
     <section className="bg-neutral-100 text-neutral-950 dark:bg-neutral-900 dark:text-neutral-50">

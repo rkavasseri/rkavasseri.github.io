@@ -5,6 +5,7 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { cvPath, hasCv, siteConfig } from "@/lib/constants";
 
 const disciplines = [
+  "Radar & Remote Sensing",
   "AI Safety & Verification",
   "Foundational AI",
   "AI for Science",
