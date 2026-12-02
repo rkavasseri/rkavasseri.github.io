@@ -39,8 +39,7 @@ export const navLinks: NavLink[] = [
       { title: "Newsletters", href: "/writing#newsletters" },
       {
         title: "Publications",
-        href: "https://scholar.google.com/citations?user=d4-J464AAAAJ",
-        external: true,
+        href: "/writing#publications",
       },
     ],
   },

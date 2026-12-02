@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { LinkedInIcon, SubstackIcon } from "@/components/brand-icons";
 import { GuideCard } from "@/components/guide-card";
 import { NewsletterButton } from "@/components/newsletter-button";
+import { PublicationsSection } from "@/components/publications-section";
 import {
   Card,
   CardContent,
@@ -13,17 +14,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  publishedNewsletters,
-  siteConfig,
-  socialLinks,
-} from "@/lib/constants";
+import { publishedNewsletters, siteConfig } from "@/lib/constants";
 import { getAllGuides } from "@/lib/mdx";
 import { researchProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description: `Newsletters and essays by ${siteConfig.name} — on machine learning, systems architecture, and the engineering behind deployed software.`,
+  description: `Publications, newsletters, and technical guides by ${siteConfig.name} — from power systems and nonlinear dynamics to machine learning and deployed software.`,
 };
 
 export default function WritingPage() {
@@ -140,38 +137,7 @@ export default function WritingPage() {
         </Link>
       </section>
 
-      <section className="mt-14">
-        <h2
-          id="publications"
-          className="scroll-mt-24 text-xl font-semibold tracking-tight"
-        >
-          Publications
-        </h2>
-        <p className="mt-3 leading-7 text-muted-foreground">
-          Peer-reviewed work in power systems, nonlinear dynamics, and applied
-          machine learning is listed on{" "}
-          <a
-            href={socialLinks.scholar}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="inline-flex items-center gap-0.5 text-primary underline underline-offset-4"
-          >
-            Google Scholar
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-          </a>{" "}
-          and{" "}
-          <a
-            href={socialLinks.orcid}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="inline-flex items-center gap-0.5 text-primary underline underline-offset-4"
-          >
-            ORCID
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-          </a>
-          .
-        </p>
-      </section>
+      <PublicationsSection />
     </div>
   );
 }
