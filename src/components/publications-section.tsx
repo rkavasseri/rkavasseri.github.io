@@ -9,14 +9,14 @@ import {
 
 export function PublicationsSection() {
   return (
-    <section className="mt-14" aria-labelledby="publications">
-      <h2
+    <section className="container max-w-4xl py-12 md:py-16" aria-labelledby="publications">
+      <h1
         id="publications"
-        className="scroll-mt-24 text-xl font-semibold tracking-tight"
+        className="text-3xl font-bold tracking-tight sm:text-4xl"
       >
         Publications
-      </h2>
-      <p className="mt-3 leading-7 text-muted-foreground">
+      </h1>
+      <p className="mt-4 text-lg leading-8 text-muted-foreground">
         Journal articles, conference papers, posters, and invited contributions
         on power systems, renewable energy, nonlinear dynamics, cybersecurity,
         and remote sensing. Browse {publicationCount} entries, including recent
@@ -41,8 +41,8 @@ export function PublicationsSection() {
         ))}
       </div>
       <p className="mt-4 text-sm leading-6 text-muted-foreground">
-        The 1997–2018 citations and year groupings follow the original archive.
-        See Google Scholar for additional work.
+        PDF links open available full-text copies; DOI links lead to publisher
+        records. See Google Scholar for additional work.
       </p>
 
       <div className="mt-6 border-b border-border">
@@ -53,9 +53,9 @@ export function PublicationsSection() {
             open={yearIndex === 0}
           >
             <summary className="flex cursor-pointer list-none items-center gap-4 rounded py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&::-webkit-details-marker]:hidden">
-              <h3 className="flex-1 text-base font-semibold">
+              <h2 className="flex-1 text-base font-semibold">
                 {year === "< 2001" ? "2001 and earlier" : year}
-              </h3>
+              </h2>
               <span className="text-sm text-muted-foreground">
                 {publications.length}{" "}
                 {publications.length === 1 ? "entry" : "entries"}
@@ -78,6 +78,11 @@ export function PublicationsSection() {
                       <a
                         key={segmentIndex}
                         href={segment.href}
+                        aria-label={
+                          segment.ariaLabel
+                            ? `${segment.ariaLabel} (opens in a new tab)`
+                            : undefined
+                        }
                         target="_blank"
                         rel="noreferrer noopener"
                         className="rounded text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"

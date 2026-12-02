@@ -1,7 +1,7 @@
 ---
 title: "tenSAR: GPU SAR focusing and the tensor-core question"
 question: "Can custom GPU kernels beat an optimized cuFFT SAR pipeline at matched image quality, and do tensor cores help?"
-summary: "Fused FP32 kernels gave reproducible speedups on prepared workloads. Tensor cores did not, a vendor-fused control roughly matched the custom path, and the butterfly route failed its operational cost gate."
+summary: "Fused FP32 kernels sped up prepared workloads. Tensor cores offered no advantage, a vendor-fused implementation roughly matched the custom code, and preparing butterfly operators cost more than the runtime savings."
 status: "Findings recorded"
 area: "GPU computing / Remote sensing"
 started: ""
@@ -9,7 +9,7 @@ updated: "2026-11-21"
 order: 3
 lastGate:
   date: "2026-11-21"
-  name: "Single-acquisition butterfly gate"
+  name: "Single-acquisition butterfly test"
   result: "Failed on cost. Accuracy passed at adequate rank, but building factors for each new geometry took 14.75–86.94 s against about 0.68–0.90 s for direct CUDA."
 notClaimed: "No tensor-core advantage, no advantage over vendor fusion (cuFFTDx), and no 2× speedup for a cold single acquisition."
 next: "Carried forward into tcsar, which targets fused radar kernels on AMD where no device-callable FFT exists."
@@ -42,12 +42,12 @@ The largest selected image error in the RDA runs was a relative L2 of 5.49e-7.
 
 The gains came from removing memory passes and changing data layout, not from tensor cores. Register-level FFT butterflies and bank-swizzled shared memory implement a fused overlap-save range convolution, which writes data directly in the layout the azimuth stage needs.
 
-## What failed, and stays on the record
+## Limitations
 
 - **Tensor-core FFT.** No performance advantage on the T4.
 - **Vendor fusion.** NVIDIA's cuFFTDx roughly matches the handwritten fused path, so a handwritten advantage over vendor fusion is not demonstrated.
 - **Fresh geometry.** For a new acquisition, building the geometry tables and uploading them accounts for about 98–99.6% of the cost. Kernel speedups barely matter at that boundary.
-- **Butterfly operators.** The sampled-SVD butterfly passed accuracy and was fast once prepared, but for the chosen target (one image per acquisition with changing geometry) its construction cost fails the gate. That branch is closed as implemented.
+- **Butterfly operators.** The sampled-SVD butterfly passed accuracy and was fast once prepared, but for the chosen target (one image per acquisition with changing geometry) its construction cost makes it impractical. That branch is closed as implemented.
 
 ## What carried forward
 

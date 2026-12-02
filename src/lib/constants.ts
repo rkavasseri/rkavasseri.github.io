@@ -37,14 +37,11 @@ export const navLinks: NavLink[] = [
       { title: "Guides", href: "/guides" },
       { title: "Current Research", href: "/writing#research" },
       { title: "Newsletters", href: "/writing#newsletters" },
-      {
-        title: "Publications",
-        href: "/writing#publications",
-      },
     ],
   },
+  { title: "Publications", href: "/publications" },
   { title: "Projects", href: "/projects" },
-  { title: "Livebench", href: "/livebench" },
+  { title: "Research", href: "/livebench" },
   { title: "About", href: "/about" },
   { title: "Contact", href: "/contact" },
 ];

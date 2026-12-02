@@ -68,7 +68,7 @@ export function HeroSection() {
               {disciplines.map((item, index) => <div key={item} className="flex justify-between border-b border-neutral-700 px-3 py-3 last:border-0"><span className="text-neutral-400">0{index + 1} — {item}</span><span>+</span></div>)}
             </div>
           </div>
-          <Link href="/writing#publications" className="flex items-center justify-between border-t border-neutral-700 pt-4 font-mono text-[9px] uppercase tracking-widest text-neutral-400 hover:text-white">
+          <Link href="/publications" className="flex items-center justify-between border-t border-neutral-700 pt-4 font-mono text-[9px] uppercase tracking-widest text-neutral-400 hover:text-white">
             Publications <ArrowRight size={14} />
           </Link>
         </aside>

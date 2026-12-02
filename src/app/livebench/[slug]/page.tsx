@@ -47,7 +47,7 @@ export default function BenchProjectPage({ params }: BenchPageProps) {
     <div className="container max-w-6xl py-10 md:py-14">
       <Link href="/livebench" className="mb-8 inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground">
         <ChevronLeft className="h-4 w-4" />
-        Back to Livebench
+        Back to ongoing research
       </Link>
 
       <div className="flex flex-col gap-12 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem]">
@@ -66,15 +66,15 @@ export default function BenchProjectPage({ params }: BenchPageProps) {
 
             <dl className="mt-8 grid border-l border-t border-border text-sm leading-6 sm:grid-cols-3">
               <div className="border-b border-r border-border p-4">
-                <dt className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">Latest gate</dt>
+                <dt className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">Latest result</dt>
                 <dd className="mt-2"><span className="font-semibold">{project.lastGate.name}.</span> {project.lastGate.result}</dd>
               </div>
               <div className="border-b border-r border-border p-4">
-                <dt className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">Not claimed</dt>
+                <dt className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">Limitations</dt>
                 <dd className="mt-2">{project.notClaimed}</dd>
               </div>
               <div className="border-b border-r border-border p-4">
-                <dt className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">Next</dt>
+                <dt className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">Next steps</dt>
                 <dd className="mt-2">{project.next}</dd>
               </div>
             </dl>
@@ -97,10 +97,10 @@ export default function BenchProjectPage({ params }: BenchPageProps) {
           {related.length > 0 ? (
             <>
               <Separator className="my-12" />
-              <nav aria-label="Related bench projects" className="grid gap-4 sm:grid-cols-2">
+              <nav aria-label="Related research projects" className="grid gap-4 sm:grid-cols-2">
                 {related.map((item) => (
                   <Link key={item.slug} href={`/livebench/${item.slug}`} className="group rounded-lg border border-border p-4 transition-colors hover:border-primary/40 hover:bg-accent/50">
-                    <span className="text-xs text-muted-foreground">Related on the bench</span>
+                    <span className="text-xs text-muted-foreground">Related project</span>
                     <span className="mt-1 block font-medium leading-snug group-hover:text-primary">{item.title}</span>
                   </Link>
                 ))}

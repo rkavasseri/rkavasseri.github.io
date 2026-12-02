@@ -55,7 +55,7 @@ export function SiteHeader() {
           <span className="max-w-[170px] text-[11px] font-semibold uppercase leading-[1.2] tracking-wide">Rajesh Kavasseri<br/><span className="text-muted-foreground">Full-Stack Academic AI</span></span>
         </Link>
 
-        <nav className="hidden items-center gap-4 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-4 lg:flex" aria-label="Main">
           {navLinks.map((link) => {
             const active = isActive(pathname, link);
 
@@ -138,7 +138,7 @@ export function SiteHeader() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="md:hidden"
+                className="lg:hidden"
                 aria-label="Open navigation menu"
               >
                 <Menu className="h-5 w-5" />

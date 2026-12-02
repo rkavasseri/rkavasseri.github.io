@@ -5,7 +5,7 @@ import { FileDown } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { cvPath, hasCv, siteConfig, socialLinks } from "@/lib/constants";
+import { cvPath, hasCv, siteConfig } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "About",
@@ -119,7 +119,7 @@ export default function AboutPage() {
       </section>
 
       <p className="mt-6 flex flex-wrap gap-5">
-        <a href={socialLinks.scholar} className="text-primary underline underline-offset-4">Publications on Google Scholar</a>
+        <Link href="/publications" className="text-primary underline underline-offset-4">Publications</Link>
         <Link href="/projects" className="text-primary underline underline-offset-4">Research projects</Link>
       </p>
 

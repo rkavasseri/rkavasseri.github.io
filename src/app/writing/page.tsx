@@ -5,7 +5,6 @@ import { ArrowRight } from "lucide-react";
 import { LinkedInIcon, SubstackIcon } from "@/components/brand-icons";
 import { GuideCard } from "@/components/guide-card";
 import { NewsletterButton } from "@/components/newsletter-button";
-import { PublicationsSection } from "@/components/publications-section";
 import {
   Card,
   CardContent,
@@ -20,7 +19,7 @@ import { researchProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description: `Publications, newsletters, and technical guides by ${siteConfig.name} — from power systems and nonlinear dynamics to machine learning and deployed software.`,
+  description: `Newsletters, research notes, and technical guides by ${siteConfig.name} — on machine learning, systems architecture, and the engineering behind deployed software.`,
 };
 
 export default function WritingPage() {
@@ -136,8 +135,6 @@ export default function WritingPage() {
           View the full project index <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </section>
-
-      <PublicationsSection />
     </div>
   );
 }

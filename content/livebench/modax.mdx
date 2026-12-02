@@ -10,7 +10,7 @@ order: 5
 lastGate:
   date: "2026-11-15"
   name: "Real-model smoke run"
-  result: "All gate checks passed on SmolLM2-135M with three-step budgets. This GO is under a draft protocol with margins set to zero, so it is not binding."
+  result: "All initial checks passed on SmolLM2-135M with three-step budgets. The evaluation protocol is still a draft with zero margins, so these results do not yet justify a larger GPU run."
 notClaimed: "No sparse compute: every column runs at every layer. No result yet under a signed protocol."
 next: "Fix the four margins, sign the protocol, run the three-seed workstation study, then spend B200 time only if it says GO."
 tags: ["Transformers", "Modular models", "Pre-registration"]
@@ -30,9 +30,9 @@ Because the trainable parts are shared across columns, a new specialist can in p
 - The primary variant mixes at mid-depth. Mixing only at the output is a control, because an earlier pilot found no value there.
 - The private baseline gets the same number of trainable parameters. Otherwise an axial win could simply be extra capacity.
 
-## The gates
+## Evaluation criteria
 
-| Gate | Test |
+| Criterion | Test |
 |---|---|
 | G2 | Mid-depth mixing beats the parameter-matched private baseline |
 | G2b | Mid-depth mixing beats output-only mixing |
@@ -42,5 +42,5 @@ Because the trainable parts are shared across columns, a new specialist can in p
 ## Verified so far
 
 - The lockstep decoder reproduces Hugging Face logits exactly on the real SmolLM2-135M.
-- Twenty gate tests cover parity, prefix invariance, batch independence, column-axis properties, gradients and reloading, data order, and the ledger.
+- Twenty verification tests cover parity, prefix invariance, batch independence, column-axis properties, gradients and reloading, data order, and the ledger.
 - The full study runs end to end on the real model. Its GO is not meaningful until the protocol is signed with real margins.
