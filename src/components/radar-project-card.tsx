@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Badge } from "@/components/ui/badge";
+import { BenchStatusChip } from "@/components/bench-status";
 import { formatDate } from "@/lib/format";
 import type { RadarWork } from "@/lib/radar";
 
@@ -19,9 +19,7 @@ export function RadarProjectCard({ work }: { work: RadarWork }) {
         >
           {work.title}
         </h3>
-        <Badge variant="secondary" className="mt-4 text-sm font-medium">
-          {work.status}
-        </Badge>
+        <div className="mt-4"><BenchStatusChip status={work.status} /></div>
         {work.updated ? (
           <p className="mt-4 text-sm text-muted-foreground">
             Updated <time dateTime={work.updated}>{formatDate(work.updated)}</time>
