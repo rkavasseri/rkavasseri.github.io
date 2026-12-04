@@ -7,6 +7,7 @@ import {
   OrcidIcon,
 } from "@/components/brand-icons";
 import { NewsletterButton } from "@/components/newsletter-button";
+import { VisitorCount } from "@/components/visitor-count";
 import {
   isPlaceholderLink,
   newsletters,
@@ -40,18 +41,21 @@ export function SiteFooter() {
       </div>
 
       <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-4 border-x border-t border-border px-5 py-8 sm:flex-row sm:items-center lg:px-10">
-        <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-          © {new Date().getFullYear()} {siteConfig.name}. Built with{" "}
-          <Link
-            href="https://nextjs.org"
-            className="underline underline-offset-4 hover:text-foreground"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            Next.js
-          </Link>
-          .
-        </p>
+        <div className="flex flex-col gap-2">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            © {new Date().getFullYear()} {siteConfig.name}. Built with{" "}
+            <Link
+              href="https://nextjs.org"
+              className="underline underline-offset-4 hover:text-foreground"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Next.js
+            </Link>
+            .
+          </p>
+          <VisitorCount />
+        </div>
 
         <div className="flex items-center gap-1">
           {iconLinks.map(({ href, label, icon: Icon }) => (

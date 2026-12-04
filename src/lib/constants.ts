@@ -19,6 +19,8 @@ export const siteConfig = {
   email: "rajesh.kavasseri@sdstate.edu",
 } as const;
 
+export const goatCounterUrl = "https://rkavasseri.goatcounter.com";
+
 export interface NavLink {
   title: string;
   href: string;
